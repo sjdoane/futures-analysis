@@ -1,0 +1,63 @@
+# Snapshot manifest for the Kalshi FLB data layer.
+#
+# The raw vendor pull (resolved markets, candlesticks) is gitignored under
+# data/; only this manifest, which fingerprints and provenances each
+# snapshot, is committed. Mirrors the engine's data/snapshots discipline so
+# a result can be traced to the exact data it was computed on.
+#
+# Populated by the Phase 1 ingest. No snapshot is recorded yet.
+
+[source]
+api_base = "https://api.elections.kalshi.com/trade-api/v2"
+access = "read-only public market data (unauthenticated); optional API key raises the rate tier"
+
+# [[snapshot]]
+# id = "..."
+# pulled_at = "..."           # ISO timestamp of the pull
+# settled_window = ["", ""]   # [min_settled_ts, max_settled_ts]
+# historical_cutoff = ""      # GET /historical/cutoff at pull time
+# markets_pulled = 0
+# sha256 = ""                 # content hash of the on-disk snapshot
+
+[[snapshot]]
+id = "snap-20260616T031749Z"
+pulled_at = "2026-06-16T03:17:49Z"
+settled_window = [1779235200, 1781049600]
+historical_cutoff_ts = 1776297600
+markets_pulled = 800
+malformed = 0
+partial = true
+segments = [{historical = false, min_ts = 1779235200, max_ts = 1781049600, pages = 1, pulled = 800, filtered_out = 0, capped = true, skipped = false}]
+sha256 = "78ffa95fd000172ef4803e63d7d7cd6bc222fa0409d0681b1dddd591c2492752"
+relpath = "snap-20260616T031749Z/markets.jsonl"
+# survivorship audit (the dropped-row provenance)
+labeled = 800
+traded = 320
+never_traded = 480
+not_finalized = 0
+void = 0
+scalar = 0
+unknown = 0
+missing_timeline = 0
+
+[[snapshot]]
+id = "series-20260616T042821Z"
+pulled_at = "2026-06-16T04:28:21Z"
+mode = "series"
+settled_window = [1672531200, 1780185600]
+series_count = 10102
+capped_series = 11
+series_failed = 0
+markets_pulled = 1627582
+malformed = 0
+sha256 = "bbee1c95d3ef22675196f99ccfa278c8ed813acd5b70162f3e733c13d4055c22"
+relpath = "series-20260616T042821Z/markets.jsonl"
+# survivorship audit (the dropped-row provenance)
+labeled = 1611103
+traded = 1175012
+never_traded = 436091
+not_finalized = 0
+void = 0
+scalar = 16479
+unknown = 0
+missing_timeline = 0

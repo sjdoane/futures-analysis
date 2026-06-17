@@ -1,0 +1,539 @@
+{
+  "audit": {
+    "candle_coverage": {
+      "n_attached": 25917,
+      "n_empty": 1156,
+      "n_error": 880,
+      "n_population_without_candles": 726,
+      "n_post_close_dropped": 8333
+    },
+    "enrichment_match_rate": 0.9997748001351199,
+    "enrichment_unmatched": 6,
+    "gate_labeled": 37225,
+    "gate_traded": 26643,
+    "n_panel_rows": 65844,
+    "survivorship": {
+      "never_traded": 10582,
+      "scalar": 0,
+      "void": 0
+    },
+    "validation_window_seen": 1590357,
+    "window_dropped": 0
+  },
+  "caveats": [
+    "maker fill is modeled at the candle mid (an upper bound); the non-fill haircut is deferred",
+    "capacity is the volume-participation proxy only; order-book depth and the per-series position limit are deferred to Phase 3 (a proxy-driven kill is robust, a pass is provisional)",
+    "the gate window (2023-2024) is the early-Kalshi regime: ~58 percent Weather, almost no Sports, Crypto/Financials excluded at pull; it differs in CATEGORY COMPOSITION, not only calendar time, from the reserved 2025-2026 validation window"
+  ],
+  "cells": [
+    {
+      "band": "(1d, 1w]",
+      "criterion1": {
+        "agreement": true,
+        "kill": false,
+        "lower_bound_bootstrap": 0.02333507134052778,
+        "lower_bound_robust": 0.02356971654964876,
+        "n_clusters": 324,
+        "n_obs": 708,
+        "net_mean": 0.03269023333959854
+      },
+      "criterion2": {
+        "kill": false,
+        "p_value": 0.03737525632938923,
+        "projected_value": 0.11439327971436149,
+        "projects_nonpositive_2yr": false,
+        "significant": true,
+        "slope": 0.018801084965687522,
+        "slope_negative": false,
+        "slope_se": 0.008994578393893164
+      },
+      "criterion3": {
+        "depth_deferred": true,
+        "frac_below_min_viable": 0.9745762711864406,
+        "kill": true,
+        "median_ceiling": 4.151178366657342,
+        "n_markets": 708,
+        "position_limit_deferred": true
+      },
+      "group": "Economics",
+      "kill": true,
+      "lead_seconds": 259200,
+      "n_favorite_events": 324,
+      "n_favorite_obs": 708,
+      "survives": false,
+      "threshold": 0.85,
+      "underpowered": false
+    },
+    {
+      "band": "(1d, 1w]",
+      "criterion1": {
+        "agreement": true,
+        "kill": true,
+        "lower_bound_bootstrap": -0.0010250000752491167,
+        "lower_bound_robust": -0.00021743638247439384,
+        "n_clusters": 178,
+        "n_obs": 378,
+        "net_mean": 0.01529770584134486
+      },
+      "criterion2": {
+        "kill": false,
+        "p_value": 0.3120816877778407,
+        "projected_value": -0.0799975871909393,
+        "projects_nonpositive_2yr": true,
+        "significant": false,
+        "slope": -0.02472048440038856,
+        "slope_negative": true,
+        "slope_se": 0.02438497950623375
+      },
+      "criterion3": {
+        "depth_deferred": true,
+        "frac_below_min_viable": 0.8783068783068783,
+        "kill": true,
+        "median_ceiling": 18.052512246977486,
+        "n_markets": 378,
+        "position_limit_deferred": true
+      },
+      "group": "Entertainment",
+      "kill": true,
+      "lead_seconds": 259200,
+      "n_favorite_events": 178,
+      "n_favorite_obs": 378,
+      "survives": false,
+      "threshold": 0.85,
+      "underpowered": false
+    },
+    {
+      "band": "(1d, 1w]",
+      "criterion1": null,
+      "criterion2": null,
+      "criterion3": null,
+      "group": "Financials",
+      "kill": false,
+      "lead_seconds": 259200,
+      "n_favorite_events": 7,
+      "n_favorite_obs": 14,
+      "survives": false,
+      "threshold": 0.85,
+      "underpowered": true
+    },
+    {
+      "band": "(1d, 1w]",
+      "criterion1": {
+        "agreement": true,
+        "kill": false,
+        "lower_bound_bootstrap": 0.013926393677509322,
+        "lower_bound_robust": 0.014828237147052866,
+        "n_clusters": 100,
+        "n_obs": 287,
+        "net_mean": 0.026346221915587952
+      },
+      "criterion2": {
+        "kill": false,
+        "p_value": 0.13317144963077568,
+        "projected_value": 0.0911216594588139,
+        "projects_nonpositive_2yr": false,
+        "significant": false,
+        "slope": 0.015546834125647908,
+        "slope_negative": false,
+        "slope_se": 0.010267630047381848
+      },
+      "criterion3": {
+        "depth_deferred": true,
+        "frac_below_min_viable": 0.9895470383275261,
+        "kill": true,
+        "median_ceiling": 1.6862538242430636,
+        "n_markets": 287,
+        "position_limit_deferred": true
+      },
+      "group": "Other",
+      "kill": true,
+      "lead_seconds": 259200,
+      "n_favorite_events": 100,
+      "n_favorite_obs": 287,
+      "survives": false,
+      "threshold": 0.85,
+      "underpowered": false
+    },
+    {
+      "band": "(1d, 1w]",
+      "criterion1": {
+        "agreement": true,
+        "kill": false,
+        "lower_bound_bootstrap": 0.047441106146369094,
+        "lower_bound_robust": 0.047498331016470635,
+        "n_clusters": 45,
+        "n_obs": 57,
+        "net_mean": 0.061092790887446076
+      },
+      "criterion2": {
+        "kill": false,
+        "p_value": 0.003445964148859777,
+        "projected_value": 0.21335948424563456,
+        "projects_nonpositive_2yr": false,
+        "significant": true,
+        "slope": 0.03764824115925943,
+        "slope_negative": false,
+        "slope_se": 0.01217627261006575
+      },
+      "criterion3": {
+        "depth_deferred": true,
+        "frac_below_min_viable": 0.7719298245614035,
+        "kill": true,
+        "median_ceiling": 14.240582758198748,
+        "n_markets": 57,
+        "position_limit_deferred": true
+      },
+      "group": "Politics",
+      "kill": true,
+      "lead_seconds": 259200,
+      "n_favorite_events": 45,
+      "n_favorite_obs": 57,
+      "survives": false,
+      "threshold": 0.85,
+      "underpowered": false
+    },
+    {
+      "band": "(1d, 1w]",
+      "criterion1": {
+        "agreement": true,
+        "kill": false,
+        "lower_bound_bootstrap": 0.01757204812887905,
+        "lower_bound_robust": 0.017074966815114775,
+        "n_clusters": 56,
+        "n_obs": 157,
+        "net_mean": 0.02373378682302304
+      },
+      "criterion2": {
+        "kill": false,
+        "p_value": 0.9941684806493336,
+        "projected_value": 0.024019706385910458,
+        "projects_nonpositive_2yr": false,
+        "significant": false,
+        "slope": 6.956884290167246e-05,
+        "slope_negative": false,
+        "slope_se": 0.009475348465609911
+      },
+      "criterion3": {
+        "depth_deferred": true,
+        "frac_below_min_viable": 1.0,
+        "kill": true,
+        "median_ceiling": 6.828042916545458,
+        "n_markets": 157,
+        "position_limit_deferred": true
+      },
+      "group": "Weather",
+      "kill": true,
+      "lead_seconds": 259200,
+      "n_favorite_events": 56,
+      "n_favorite_obs": 157,
+      "survives": false,
+      "threshold": 0.85,
+      "underpowered": false
+    },
+    {
+      "band": "(0, 1h]",
+      "criterion1": {
+        "agreement": true,
+        "kill": false,
+        "lower_bound_bootstrap": 0.016605570883936743,
+        "lower_bound_robust": 0.016640164288933865,
+        "n_clusters": 3329,
+        "n_obs": 4411,
+        "net_mean": 0.019140077507526394
+      },
+      "criterion2": {
+        "kill": true,
+        "p_value": 0.00019691992902714971,
+        "projected_value": -0.027719195782390647,
+        "projects_nonpositive_2yr": true,
+        "significant": true,
+        "slope": -0.01117772793780797,
+        "slope_negative": true,
+        "slope_se": 0.0029990452419065994
+      },
+      "criterion3": {
+        "depth_deferred": true,
+        "frac_below_min_viable": 0.7927907503967354,
+        "kill": true,
+        "median_ceiling": 48.58233990927313,
+        "n_markets": 4411,
+        "position_limit_deferred": true
+      },
+      "group": null,
+      "kill": true,
+      "lead_seconds": 1800,
+      "n_favorite_events": 3329,
+      "n_favorite_obs": 4411,
+      "survives": false,
+      "threshold": 0.85,
+      "underpowered": false
+    },
+    {
+      "band": "(1h, 1d]",
+      "criterion1": {
+        "agreement": true,
+        "kill": false,
+        "lower_bound_bootstrap": 0.021633978591616358,
+        "lower_bound_robust": 0.021649872661240466,
+        "n_clusters": 2166,
+        "n_obs": 3215,
+        "net_mean": 0.024934203909126675
+      },
+      "criterion2": {
+        "kill": true,
+        "p_value": 0.022182543005094507,
+        "projected_value": -0.014263695616538508,
+        "projects_nonpositive_2yr": true,
+        "significant": true,
+        "slope": -0.009444325187807327,
+        "slope_negative": true,
+        "slope_se": 0.004126187393088992
+      },
+      "criterion3": {
+        "depth_deferred": true,
+        "frac_below_min_viable": 0.7754276827371696,
+        "kill": true,
+        "median_ceiling": 32.79333040807372,
+        "n_markets": 3215,
+        "position_limit_deferred": true
+      },
+      "group": null,
+      "kill": true,
+      "lead_seconds": 21600,
+      "n_favorite_events": 2166,
+      "n_favorite_obs": 3215,
+      "survives": false,
+      "threshold": 0.85,
+      "underpowered": false
+    },
+    {
+      "band": "(1w, 1m]",
+      "criterion1": {
+        "agreement": true,
+        "kill": false,
+        "lower_bound_bootstrap": 0.023820496297883884,
+        "lower_bound_robust": 0.024130929634187327,
+        "n_clusters": 380,
+        "n_obs": 774,
+        "net_mean": 0.03503184231712405
+      },
+      "criterion2": {
+        "kill": false,
+        "p_value": 0.38709861779318205,
+        "projected_value": -0.008209574371554083,
+        "projects_nonpositive_2yr": true,
+        "significant": false,
+        "slope": -0.010397414188690387,
+        "slope_negative": true,
+        "slope_se": 0.01200778572191747
+      },
+      "criterion3": {
+        "depth_deferred": true,
+        "frac_below_min_viable": 0.9715762273901809,
+        "kill": true,
+        "median_ceiling": 3.963318213661637,
+        "n_markets": 774,
+        "position_limit_deferred": true
+      },
+      "group": null,
+      "kill": true,
+      "lead_seconds": 1209600,
+      "n_favorite_events": 380,
+      "n_favorite_obs": 774,
+      "survives": false,
+      "threshold": 0.85,
+      "underpowered": false
+    },
+    {
+      "band": "(>1m)",
+      "criterion1": {
+        "agreement": true,
+        "kill": false,
+        "lower_bound_bootstrap": 0.007397850783682099,
+        "lower_bound_robust": 0.008644163738190401,
+        "n_clusters": 118,
+        "n_obs": 212,
+        "net_mean": 0.03566690663149295
+      },
+      "criterion2": {
+        "kill": false,
+        "p_value": 0.3575946650764481,
+        "projected_value": -0.09127939741515725,
+        "projects_nonpositive_2yr": true,
+        "significant": false,
+        "slope": -0.029320838752142045,
+        "slope_negative": true,
+        "slope_se": 0.031746199212782385
+      },
+      "criterion3": {
+        "depth_deferred": true,
+        "frac_below_min_viable": 0.9811320754716981,
+        "kill": true,
+        "median_ceiling": 2.3567371078926778,
+        "n_markets": 212,
+        "position_limit_deferred": true
+      },
+      "group": null,
+      "kill": true,
+      "lead_seconds": 3888000,
+      "n_favorite_events": 118,
+      "n_favorite_obs": 212,
+      "survives": false,
+      "threshold": 0.85,
+      "underpowered": false
+    }
+  ],
+  "decay_signals": {
+    "calendar": {
+      "p_value": 0.1965938448567952,
+      "projected_value": 0.06530323080181855,
+      "slope": 0.009010775104883744,
+      "slope_se": 0.006971410492899616
+    },
+    "gross_gap_by_price_decile": {
+      "[0.0,0.1)": -0.0059022150189087024,
+      "[0.1,0.2)": -0.010647058823529417,
+      "[0.2,0.3)": -0.0043245614035087735,
+      "[0.3,0.4)": -0.03167870036101083,
+      "[0.4,0.5)": -0.14413793103448277,
+      "[0.5,0.6)": -0.16126773049645393,
+      "[0.6,0.7)": 0.04166666666666665,
+      "[0.7,0.8)": 0.04726635514018691,
+      "[0.8,0.9)": 0.07016423357664234,
+      "[0.9,1.0)": 0.020815972222222232
+    },
+    "maker_taker_realized_fill": "not_computable",
+    "net_edge_by_category": {
+      "Economics": 0.03269023333959855,
+      "Entertainment": 0.015297705841344862,
+      "Financials": 0.059376062834094655,
+      "Other": 0.026346221915587952,
+      "Politics": 0.06109279088744607,
+      "Weather": 0.02373378682302304
+    },
+    "net_edge_by_horizon": {
+      "(1d, 1w]": 0.027812830851789032
+    },
+    "notes": [
+      "trade-size mix needs the per-trade endpoint (not pulled)",
+      "maker-vs-taker realized fill needs order-by-order fill data (METHODOLOGY 11); the maker arithmetic is computed but the realized non-fill haircut is deferred",
+      "liquidity volume terciles are computed in the orchestrator from CandleStats volumes"
+    ],
+    "trade_size_mix": "not_computable"
+  },
+  "headline": {
+    "band": "(1d, 1w]",
+    "criterion1": {
+      "agreement": true,
+      "kill": false,
+      "lower_bound_bootstrap": 0.02176809340465934,
+      "lower_bound_robust": 0.021899533154803346,
+      "n_clusters": 710,
+      "n_obs": 1601,
+      "net_mean": 0.027812830851789032
+    },
+    "criterion2": {
+      "kill": false,
+      "p_value": 0.1965938448567952,
+      "projected_value": 0.06530323080181855,
+      "projects_nonpositive_2yr": false,
+      "significant": false,
+      "slope": 0.009010775104883744,
+      "slope_negative": false,
+      "slope_se": 0.006971410492899616
+    },
+    "criterion3": {
+      "depth_deferred": true,
+      "frac_below_min_viable": 0.9494066208619613,
+      "kill": true,
+      "median_ceiling": 6.3242497060176905,
+      "n_markets": 1601,
+      "position_limit_deferred": true
+    },
+    "group": null,
+    "kill": true,
+    "lead_seconds": 259200,
+    "n_favorite_events": 710,
+    "n_favorite_obs": 1601,
+    "survives": false,
+    "threshold": 0.85,
+    "underpowered": false
+  },
+  "kill_reasons": [
+    "criterion 3: median capacity ceiling 6 < 200 contracts"
+  ],
+  "n_cells_killed": 9,
+  "n_cells_survived": 0,
+  "overall": "KILL",
+  "provenance": {
+    "candles_fingerprint": "9d11f8293b92782a1effbe4e5ce221fedac2bef3d01cc0c796ebb733ac76fecb",
+    "fee_effective_date": "2026-02-05",
+    "fill_side": "maker",
+    "lead_grid_seconds": [
+      1800,
+      21600,
+      259200,
+      1209600,
+      3888000
+    ],
+    "series_map_sha256": "f45bcbd19456edb6dc1400eb18601c6400a6f731025da1a06de9c4a094df65b3",
+    "snapshot_id": "series-20260616T042821Z",
+    "snapshot_sha256": "bbee1c95d3ef22675196f99ccfa278c8ed813acd5b70162f3e733c13d4055c22"
+  },
+  "reliability_summary": {
+    "Economics/(1d, 1w]": {
+      "base_rate": 0.4694640631491483,
+      "holm_n_reject": 1,
+      "n_bins": 10,
+      "n_clusters": 490,
+      "n_obs": 2407,
+      "spiegelhalter_p": 1.2652928931616153e-06,
+      "spiegelhalter_z": -4.845129237153242
+    },
+    "Entertainment/(1d, 1w]": {
+      "base_rate": 0.3011394465545307,
+      "holm_n_reject": 0,
+      "n_bins": 9,
+      "n_clusters": 318,
+      "n_obs": 1843,
+      "spiegelhalter_p": 8.447516592039809e-05,
+      "spiegelhalter_z": -3.9313358484157344
+    },
+    "Financials/(1d, 1w]": {
+      "base_rate": 0.13266583229036297,
+      "holm_n_reject": 2,
+      "n_bins": 9,
+      "n_clusters": 107,
+      "n_obs": 799,
+      "spiegelhalter_p": 0.006100822556561163,
+      "spiegelhalter_z": 2.7423127358089645
+    },
+    "Other/(1d, 1w]": {
+      "base_rate": 0.5598227474150664,
+      "holm_n_reject": 0,
+      "n_bins": 10,
+      "n_clusters": 147,
+      "n_obs": 677,
+      "spiegelhalter_p": 1.9036526506401335e-05,
+      "spiegelhalter_z": -4.275901638123125
+    },
+    "Politics/(1d, 1w]": {
+      "base_rate": 0.1508274231678487,
+      "holm_n_reject": 1,
+      "n_bins": 10,
+      "n_clusters": 375,
+      "n_obs": 2115,
+      "spiegelhalter_p": 0.021326211528659805,
+      "spiegelhalter_z": -2.302158922853345
+    },
+    "Weather/(1d, 1w]": {
+      "base_rate": 0.3484375,
+      "holm_n_reject": 1,
+      "n_bins": 9,
+      "n_clusters": 141,
+      "n_obs": 640,
+      "spiegelhalter_p": 0.03649995254602374,
+      "spiegelhalter_z": -2.0913136997207227
+    }
+  }
+}

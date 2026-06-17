@@ -1,0 +1,88 @@
+[project]
+name = "kalshi-flb"
+version = "0.0.0"
+description = "Research study: is the Kalshi favorite-longshot bias exploitable net of costs and capacity?"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = { file = "LICENSE" }
+authors = [{ name = "Sam Doane" }]
+
+# Phase 1 needs only an HTTP client for the read-only Kalshi API. The Phase 2
+# analysis adds numpy and scipy (the `analysis` extra); the audited PSR/DSR and
+# bootstrap layer is vendored as pure standard library, so the study is
+# self-contained with no dependency on the engine package.
+dependencies = [
+    "httpx>=0.27,<0.29",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3,<9",
+    "mypy>=1.13,<2",
+    "ruff>=0.7,<1",
+]
+# RSA-PSS request signing for the higher authenticated rate tier. Optional
+# because read-only public market data works unauthenticated.
+auth = [
+    "cryptography>=43,<46",
+]
+# Phase 2 calibration analysis. The audited PSR/DSR and bootstrap layer is
+# vendored (pure standard library; see calibration/_engine_sharpe.py and
+# _engine_bootstrap.py), so this study has NO dependency on the engine package
+# and needs only numpy and scipy. numpy is held on the 1.26.x line for a stable
+# numeric stack under scipy.
+analysis = [
+    "numpy>=1.26,<2",
+    "scipy>=1.11,<2",
+]
+# Render-only: the report figures (scripts/figures.py). matplotlib is never
+# imported by the analysis or the gate path; the figures regenerate from the
+# committed data and artifacts.
+figures = [
+    "matplotlib>=3.8,<4",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kalshi_flb"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+files = ["src/kalshi_flb"]
+exclude = ["tests/"]
+
+[[tool.mypy.overrides]]
+# cryptography is only needed for the optional authenticated rate tier (the
+# `auth` extra). It is imported lazily inside client._auth_headers and is not
+# installed in the default dev environment, so under strict mode its import is
+# import-not-found. Ignoring keeps `mypy src` green whether or not the optional
+# auth dependency is present, mirroring the engine's matplotlib override.
+module = ["cryptography.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# scipy ships only partial type information, so its functions surface as
+# untyped under strict mode. The calibration code wraps every scipy return in
+# an explicit float()/concrete type, so ignoring scipy's missing stubs does not
+# let Any leak into the public surface (which is fully annotated and checked).
+module = ["scipy.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+markers = [
+    "live: tests that hit the live Kalshi API; skipped when offline",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]

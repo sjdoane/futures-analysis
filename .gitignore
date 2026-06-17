@@ -1,0 +1,19 @@
+# Vendor data snapshots and reconnaissance pulls are never committed.
+# Only the manifest (snapshot fingerprint + provenance) and small curated
+# test fixtures are tracked. Mirrors the engine's data/snapshots discipline.
+data/*
+!data/manifest.toml
+
+# Secrets: a Kalshi API key, if used, lives in .env and is never committed.
+.env
+*.key
+*.pem
+
+# Python build / cache
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
